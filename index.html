@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cyan">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AniPulse | The Ultimate Anime Release Calendar & Database</title>
+  <meta name="description" content="Discover precise release dates, live episode countdowns, full catalogs, and personalized tracking for all your favorite anime series inside a premium dark theme.">
+  
+  <!-- CSS Link & FontAwesome Icons -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Premium Navigation Bar -->
+    <header class="navbar" id="app-navbar">
+      <div class="nav-brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-bolt"></i>
+        </div>
+        <div class="brand-name">Ani<span>Pulse</span></div>
+      </div>
+      
+      <nav>
+        <ul class="nav-menu">
+          <li class="nav-item active" data-tab="dashboard">
+            <button id="nav-btn-dashboard">
+              <i class="fa-solid fa-chart-pie"></i> Dashboard
+            </button>
+          </li>
+          <li class="nav-item" data-tab="calendar">
+            <button id="nav-btn-calendar">
+              <i class="fa-solid fa-calendar-days"></i> Schedule
+            </button>
+          </li>
+          <li class="nav-item" data-tab="search">
+            <button id="nav-btn-search">
+              <i class="fa-solid fa-magnifying-glass"></i> Browse
+            </button>
+          </li>
+          <li class="nav-item" data-tab="watchlist">
+            <button id="nav-btn-watchlist">
+              <i class="fa-solid fa-heart"></i> Watchlist
+            </button>
+          </li>
+        </ul>
+      </nav>
+      
+      <div class="nav-controls">
+        <!-- Theme Accent Switcher -->
+        <div class="accent-selector" id="theme-selector">
+          <span class="accent-label">Accent</span>
+          <div class="accent-dots">
+            <div class="accent-dot dot-cyan active" data-accent="cyan" title="Neon Cyan"></div>
+            <div class="accent-dot dot-violet" data-accent="violet" title="Nebula Violet"></div>
+            <div class="accent-dot dot-gold" data-accent="gold" title="Solar Gold"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="main-content" id="main-content">
+      
+      <!-- ================= PAGE 1: DASHBOARD ================= -->
+      <section class="page-section active" id="page-dashboard">
+        
+        <!-- Hero Spotlight Banner -->
+        <div class="hero-spotlight" id="hero-spotlight">
+          <div class="hero-slider" id="hero-slider-track">
+            <!-- Dynamic Hero slides will be injected by JavaScript -->
+          </div>
+          <!-- Slider Dot Indicators -->
+          <div class="slider-dots" id="hero-dots"></div>
+        </div>
+
+        <!-- Weekly Highlight Calendar Widget (Compact version) -->
+        <div class="section-header">
+          <h2 class="section-title"><i class="fa-solid fa-calendar-week"></i> Today's Live Releases</h2>
+          <button class="btn-secondary" id="go-to-calendar">
+            Full Schedule <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+        
+        <div class="schedule-grid" id="today-releases-grid">
+          <!-- Populated by JS -->
+        </div>
+
+        <div style="margin-bottom: 3.5rem;"></div>
+
+        <!-- Horizontal Trending Section -->
+        <div class="category-row">
+          <div class="section-header">
+            <h2 class="section-title"><i class="fa-solid fa-fire"></i> Trending This Season</h2>
+          </div>
+          <div class="carousel-viewport">
+            <div class="carousel-track" id="trending-carousel-track">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Horizontal Highly Anticipated Section -->
+        <div class="category-row">
+          <div class="section-header">
+            <h2 class="section-title"><i class="fa-solid fa-star-half-stroke"></i> Top Rated Masterpieces</h2>
+          </div>
+          <div class="carousel-viewport">
+            <div class="carousel-track" id="top-rated-carousel-track">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ================= PAGE 2: SCHEDULE (FULL CALENDAR) ================= -->
+      <section class="page-section" id="page-calendar">
+        
+        <div class="section-header">
+          <h2 class="section-title"><i class="fa-solid fa-clock"></i> Weekly Release Schedule (JST Times)</h2>
+        </div>
+
+        <div class="calendar-wrap">
+          <!-- Calendar Days Switcher -->
+          <div class="calendar-tabs" id="calendar-day-tabs">
+            <button class="day-tab active" data-day="1" id="tab-mon">
+              <span class="day-name">Mon</span>
+              <span class="day-subtext" id="badge-mon">0</span>
+            </button>
+            <button class="day-tab" data-day="2" id="tab-tue">
+              <span class="day-name">Tue</span>
+              <span class="day-subtext" id="badge-tue">0</span>
+            </button>
+            <button class="day-tab" data-day="3" id="tab-wed">
+              <span class="day-name">Wed</span>
+              <span class="day-subtext" id="badge-wed">0</span>
+            </button>
+            <button class="day-tab" data-day="4" id="tab-thu">
+              <span class="day-name">Thu</span>
+              <span class="day-subtext" id="badge-thu">0</span>
+            </button>
+            <button class="day-tab" data-day="5" id="tab-fri">
+              <span class="day-name">Fri</span>
+              <span class="day-subtext" id="badge-fri">0</span>
+            </button>
+            <button class="day-tab" data-day="6" id="tab-sat">
+              <span class="day-name">Sat</span>
+              <span class="day-subtext" id="badge-sat">0</span>
+            </button>
+            <button class="day-tab" data-day="0" id="tab-sun">
+              <span class="day-name">Sun</span>
+              <span class="day-subtext" id="badge-sun">0</span>
+            </button>
+          </div>
+
+          <!-- Schedule Grid Details -->
+          <div class="schedule-grid" id="full-schedule-grid">
+            <!-- Dynamic Content -->
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ================= PAGE 3: ADVANCED SEARCH & LIVE BROWSE ================= -->
+      <section class="page-section" id="page-search">
+        
+        <div class="section-header">
+          <h2 class="section-title"><i class="fa-solid fa-compass"></i> Explore Anime Library</h2>
+          <span class="live-badge">Jikan API Connected</span>
+        </div>
+
+        <!-- Filter HUD controls -->
+        <div class="search-controls-box">
+          <div class="search-input-wrap">
+            <input type="text" class="search-field" id="search-bar-input" placeholder="Type anime name (e.g. Demon Slayer, Attack on Titan)...">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </div>
+
+          <div class="filter-options">
+            <div class="filter-group">
+              <label for="filter-format">Format</label>
+              <select class="filter-select" id="filter-format">
+                <option value="all">All Formats</option>
+                <option value="tv">TV Series</option>
+                <option value="movie">Movie</option>
+                <option value="ova">OVA / Special</option>
+              </select>
+            </div>
+            
+            <div class="filter-group">
+              <label for="filter-status">Status</label>
+              <select class="filter-select" id="filter-status">
+                <option value="all">All Status</option>
+                <option value="airing">Currently Airing</option>
+                <option value="upcoming">Upcoming</option>
+                <option value="completed">Completed</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="filter-sort">Sort By</label>
+              <select class="filter-select" id="filter-sort">
+                <option value="popularity">Popularity</option>
+                <option value="score">Top Rated</option>
+                <option value="release">Release Date</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Quick Genre bubble filters -->
+          <div class="genre-filter-row" id="search-genre-row">
+            <!-- Injected by JS (Action, Adventure, Fantasy, Sci-Fi, Romance, Comedy, Drama, etc.) -->
+          </div>
+        </div>
+
+        <!-- Grid Results -->
+        <div class="schedule-grid" id="search-results-grid">
+          <!-- Injected by JS -->
+        </div>
+
+      </section>
+
+      <!-- ================= PAGE 4: WATCHLIST & PROGRESS HUD ================= -->
+      <section class="page-section" id="page-watchlist">
+        
+        <div class="section-header">
+          <h2 class="section-title"><i class="fa-solid fa-heart"></i> My Anime Watchlist</h2>
+        </div>
+
+        <!-- Local Storage statistics HUD -->
+        <div class="watchlist-stats">
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-bookmark"></i></div>
+            <div class="stat-info">
+              <span class="stat-value" id="stats-total-shows">0</span>
+              <span class="stat-name">Total Series</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div>
+            <div class="stat-info">
+              <span class="stat-value" id="stats-total-watched">0</span>
+              <span class="stat-name">Episodes Watched</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-hourglass-half"></i></div>
+            <div class="stat-info">
+              <span class="stat-value" id="stats-completion-rate">0%</span>
+              <span class="stat-name">Average Progress</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Watchlist Cards Grid -->
+        <div class="watchlist-grid" id="watchlist-cards-grid">
+          <!-- Dynamic rendering from storage -->
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- ================= IMMERSIVE DETAILS OVERLAY MODAL ================= -->
+    <div class="modal-overlay" id="details-modal">
+      <div class="modal-card" id="details-modal-card">
+        
+        <button class="modal-close-btn" id="modal-close-btn" aria-label="Close details">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <!-- Dynamic Wide Banner Graphic -->
+        <div class="modal-banner" id="modal-banner-bg" style="background-image: url('');"></div>
+
+        <!-- Modal Inner Body -->
+        <div class="modal-body">
+          
+          <div class="modal-info-header">
+            <div class="modal-poster-wrap">
+              <img class="modal-poster" id="modal-poster-img" src="" alt="Cover">
+            </div>
+            
+            <div class="modal-title-box">
+              <div class="modal-genres" id="modal-genres-container">
+                <!-- Genre bubbles -->
+              </div>
+              <h2 class="modal-title" id="modal-title-text">Anime Title Here</h2>
+              <div class="modal-studio" id="modal-studio-text">Studio: <span>N/A</span></div>
+            </div>
+          </div>
+
+          <!-- Split Columns -->
+          <div class="modal-grid">
+            
+            <!-- Left Side Details -->
+            <div class="modal-left-col">
+              <div>
+                <h3 class="modal-section-title">Synopsis</h3>
+                <p class="modal-synopsis" id="modal-synopsis-text">
+                  Synopsis details will go right here. It will automatically load the anime description.
+                </p>
+              </div>
+
+              <!-- Interactive Episode Progress tracker -->
+              <div class="episode-tracker-card" id="modal-episode-tracker-card">
+                <div class="episode-checker-header">
+                  <h3 class="modal-section-title" style="margin-bottom: 0;"><i class="fa-solid fa-circle-check"></i> Episode Progress</h3>
+                  <span id="modal-tracker-ratio" style="font-size: 0.85rem; font-weight: 700; color: var(--accent);">0 / 12 Watched</span>
+                </div>
+                <div class="episode-grid" id="modal-episode-grid">
+                  <!-- Grid of buttons -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Side Sidebar Info -->
+            <div class="modal-right-col">
+              
+              <!-- Countdown component if it's currently airing -->
+              <div class="modal-countdown" id="modal-countdown-container" style="display: none;">
+                <div class="countdown-label"><i class="fa-solid fa-bell"></i> Episode Airing Countdown</div>
+                <div class="modal-countdown-timer" id="modal-countdown-timer">
+                  <!-- Ticker elements -->
+                </div>
+              </div>
+
+              <!-- Metadata attributes -->
+              <div>
+                <h3 class="modal-section-title">Specifications</h3>
+                <div class="info-row">
+                  <div class="info-item">
+                    <span class="info-item-label">Status</span>
+                    <span class="info-item-value" id="modal-spec-status">Airing</span>
+                  </div>
+                  <div class="info-item">
+                    <span class="info-item-label">Score</span>
+                    <span class="info-item-value high-score" id="modal-spec-score">
+                      <i class="fa-solid fa-star"></i> 8.92
+                    </span>
+                  </div>
+                  <div class="info-item">
+                    <span class="info-item-label">Broadcast</span>
+                    <span class="info-item-value" id="modal-spec-broadcast">Sundays 23:00 JST</span>
+                  </div>
+                  <div class="info-item">
+                    <span class="info-item-label">Format</span>
+                    <span class="info-item-value" id="modal-spec-format">TV Series</span>
+                  </div>
+                  <div class="info-item">
+                    <span class="info-item-label">Total Episodes</span>
+                    <span class="info-item-value" id="modal-spec-episodes">12</span>
+                  </div>
+                  <div class="info-item">
+                    <span class="info-item-label">Source Material</span>
+                    <span class="info-item-value" id="modal-spec-source">Manga</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Watchlist add/remove quick action -->
+              <button class="btn-primary" style="width: 100%; justify-content: center; gap: 0.8rem;" id="modal-watchlist-toggle-btn">
+                <i class="fa-solid fa-heart"></i> Add to Watchlist
+              </button>
+
+            </div>
+
+          </div>
+
+          <!-- Similarity Slider recommendations -->
+          <div>
+            <h3 class="modal-section-title">Similar Recommendations</h3>
+            <div class="rec-grid" id="modal-rec-grid">
+              <!-- Render 3 recommendation cards -->
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- JavaScript Codebase -->
+  <script src="app.js"></script>
+</body>
+</html>
